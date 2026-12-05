@@ -96,6 +96,8 @@
     <h3>최근 인출 기록</h3><ul>${attempts.slice(-8).reverse().map(a=>`<li>${esc(new Date(a.at).toLocaleString('ko-KR'))} · ${esc(a.kind)} · ${a.revealed?'예시 확인 후 자기 평가':'예시 미확인'} · ${esc({yes:'전달함',partial:'부분 전달',no:'전달 어려움'}[a.result])} · ${esc({unknown:'원인 판단 보류',none:'막히지 않음',concept:'이해 부족',retrieval:'인출 실패',monitoring:'문법 검토 지연'}[a.bottleneck] || '원인 미기록')}</li>`).join('') || '<li>기록이 없습니다. 인출 모드에서 첫 시도를 남겨보세요.</li>'}</ul><button type="button" class="lab-primary" data-mode="1">정답 없이 다시 인출</button>`;
   }
   function render() {
+    const reference=document.getElementById('analysis-reference');
+    if(reference)reference.hidden=mode===1 || mode===2;
     root.querySelectorAll('.lab-nav button').forEach((b,i)=>{ if(i===mode)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current'); });
     [analysis,training,conversation,review][mode]();
     message('');
