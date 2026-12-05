@@ -1,6 +1,6 @@
 ---
 title: 1권 — 생활과 업무에서 말하기
-nav_order: 2
+nav_order: 3
 has_children: true
 ---
 

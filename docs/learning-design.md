@@ -1,6 +1,7 @@
 ---
 title: 학습 설계와 검증
-nav_order: 4
+parent: 맞춤 학습
+nav_order: 3
 permalink: /learning-design/
 ---
 
