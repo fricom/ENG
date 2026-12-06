@@ -12,8 +12,5 @@ plugins:
   - jekyll-remote-theme
   - jekyll-seo-tag
 
-just_the_docs:
-  collections:
-    docs:
-      name: 목차
-      nav_fold: false
+# Theme promotion is omitted from the personal workbook.
+footer_content: ""

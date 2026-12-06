@@ -1,11 +1,13 @@
 ---
 title: 학습 설계와 검증
-parent: 맞춤 학습
-nav_order: 3
+nav_exclude: true
+search_exclude: true
 permalink: /learning-design/
 ---
 
 # 맞춤 학습 설계와 단계별 검증
+
+> 이전 구현의 설계 기록이다. 현재 공개 화면은 학습지 형태로 정리했으며, 아래의 기록·측정·대시보드·내보내기 기능은 제거했다. 학습 내용은 의견 말하기 연습에 보존했다.
 
 ## 1. Problem Framing
 
