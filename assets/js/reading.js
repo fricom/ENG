@@ -149,8 +149,6 @@
     const nav = document.createElement('nav');
     nav.className = 'reading-nav';
     nav.setAttribute('aria-label', '학습일 바로가기');
-    const label = document.createElement('p');
-    label.textContent = '오늘 공부할 날을 선택하세요';
     const links = document.createElement('div');
     links.className = 'reading-nav-links';
     days.forEach((heading) => {
@@ -160,7 +158,7 @@
       a.setAttribute('aria-label', heading.textContent.trim());
       links.append(a);
     });
-    nav.append(label, links);
+    nav.append(links);
     const title = main.querySelector('h1');
     if (title) title.after(nav);
     days.forEach((heading) => {

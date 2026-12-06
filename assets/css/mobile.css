@@ -13,8 +13,7 @@ button, [role="button"] { -webkit-user-select: none; user-select: none; }
 a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   outline: 3px solid #6554c0; outline-offset: 3px;
 }
-.reading-nav { margin: 24px 0; padding: 16px; border: 1px solid #dedde4; border-radius: 12px; background: #f8f7fb; }
-.reading-nav p { margin: 0 0 8px; font-size: 14px; color: #4b4657; }
+.reading-nav { margin: 24px 0; }
 .reading-nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .reading-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #dedde4; border-radius: 8px; background: white; font-size: 15px; text-decoration: none; }
 .reading-footer { margin-top: 40px; border-top: 1px solid #dedde4; padding-top: 16px; }
