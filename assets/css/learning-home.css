@@ -2,18 +2,25 @@
 .learning-home { color: #302849; }
 .main-content .learning-home h1 { margin: 0 0 32px; font-size: 28px !important; line-height: 1.4 !important; }
 .main-content .learning-home h2 { margin: 0 0 12px; padding: 0; font-size: 19px !important; line-height: 1.5; }
-.main-content .learning-home .learning-topic-list { list-style: none; padding: 0; margin: 0; }
-.main-content .learning-topic-list > li { margin: 0; padding: 0; }
-.main-content .learning-topic-list > li::before { display: none; }
-.main-content .learning-topic { display: flex; gap: 12px; align-items: baseline; min-height: 44px; padding: 12px 0; color: #302849; background-image: none; text-decoration: none; }
-.learning-topic-number { flex: 0 0 24px; color: #625d6d; font-size: 14px; }
-.learning-topic-copy { min-width: 0; }
-.learning-topic-copy strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.6; }
-.learning-topic-copy span { display: block; margin-top: 4px; color: #625d6d; font-size: 15px; line-height: 1.7; }
 .learning-reference { margin-top: 32px; }
 .main-content .learning-reference ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0; margin: 0; }
 .main-content .learning-reference li { margin: 0; padding: 0; }
 .main-content .learning-reference li::before { display: none; }
 .learning-reference a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
 .learning-home a:focus-visible { outline: 3px solid #51429b; outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .main-content .learning-topic:hover strong { text-decoration: underline; text-underline-offset: 4px; } }
+
+.learning-roadmap { margin: 12px 0 28px; }
+.main-content .roadmap-stage { margin: 24px 0; padding: 0; }
+.main-content .roadmap-stage h3 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 6px; font-size: 17px !important; line-height: 1.6; }
+.roadmap-number { flex: 0 0 24px; color: #51429b; font-size: 14px; font-weight: 600; }
+.main-content .roadmap-stage ul { list-style: none; padding: 0 0 0 34px; margin: 0; }
+.main-content .roadmap-stage li { padding: 0; margin: 0; line-height: 1.6; }
+.main-content .roadmap-stage li::before { display: none; }
+.roadmap-stage a, .roadmap-planned { display: block; padding: 8px 0; font-size: 15px; line-height: 1.7; }
+.roadmap-stage a { min-height: 44px; box-sizing: border-box; }
+.roadmap-planned { color: #625d6d; }
+.roadmap-planned small, .roadmap-next h2 small { margin-left: 6px; font-size: 12px; font-weight: 400; color: #625d6d; white-space: nowrap; }
+.roadmap-next { margin-top: 32px; }
+.main-content .roadmap-next h2 { margin: 20px 0 6px; font-size: 17px !important; }
+.main-content .roadmap-next p { margin: 0; font-size: 14px; color: #625d6d; }
+.roadmap-stage a:focus-visible { outline: 3px solid #51429b; outline-offset: 3px; }

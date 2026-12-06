@@ -1,0 +1,13 @@
+<div class="learning-roadmap">
+  {% for stage in site.data.learning_roadmap %}
+  <section class="roadmap-stage" aria-labelledby="roadmap-stage-{{ stage.number }}">
+    <h3 id="roadmap-stage-{{ stage.number }}"><span class="roadmap-number">{{ stage.number }}</span>{{ stage.title }}</h3>
+    <ul>
+      {% for lesson_id in stage.lessons %}
+      {% assign lesson = site.data.learning_topics | where: 'number', lesson_id | first %}
+      <li>{% if lesson.anchor %}<a href="{{ '/1권/오늘의10문장.html' | relative_url }}#{{ lesson.anchor }}">{{ lesson.title }}</a>{% else %}<span class="roadmap-planned">{{ lesson.title }} <small>작성 예정</small></span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
