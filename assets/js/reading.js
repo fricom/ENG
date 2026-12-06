@@ -6,6 +6,78 @@
   const viewport = document.querySelector('meta[name="viewport"]');
   if (viewport) viewport.content = 'width=device-width, initial-scale=1, viewport-fit=cover';
 
+  const menuButton = document.getElementById('menu-button');
+  const siteNav = document.getElementById('site-nav');
+  if (menuButton && siteNav) {
+    const mobileMenu = window.matchMedia('(max-width: 799px)');
+    const searchHeader = document.getElementById('main-header');
+    const searchHome = document.createComment('Search header desktop position');
+    if (searchHeader) searchHeader.before(searchHome);
+    const placeSearch = () => {
+      if (!searchHeader) return;
+      if (mobileMenu.matches) siteNav.prepend(searchHeader);
+      else searchHome.after(searchHeader);
+    };
+    placeSearch();
+    const searchInput = searchHeader?.querySelector('input[type="text"], input[type="search"]');
+    if (searchInput) { searchInput.placeholder = '학습 내용 검색'; searchInput.setAttribute('aria-label', '학습 내용 검색'); }
+    mobileMenu.addEventListener('change', placeSearch);
+    menuButton.setAttribute('aria-controls', 'site-nav');
+    siteNav.setAttribute('aria-label', '학습 메뉴');
+    const syncMenuLabel = () => menuButton.setAttribute('aria-label', menuButton.getAttribute('aria-expanded') === 'true' ? '학습 메뉴 닫기' : '학습 메뉴 열기');
+    new MutationObserver(syncMenuLabel).observe(menuButton, {attributes: true, attributeFilter: ['aria-expanded']});
+    syncMenuLabel();
+    const closeMenu = (returnFocus = false) => {
+      if (!mobileMenu.matches || menuButton.getAttribute('aria-expanded') !== 'true') return;
+      menuButton.classList.remove('nav-open');
+      siteNav.classList.remove('nav-open');
+      document.getElementById('main-header')?.classList.remove('nav-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      if (returnFocus) menuButton.focus();
+    };
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true); });
+    document.addEventListener('click', event => {
+      if (!siteNav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    siteNav.addEventListener('click', event => {
+      if (event.target.closest('a')) closeMenu();
+    });
+    // Do not leave a floating menu open when keyboard focus moves into the page.
+    document.addEventListener('focusin', event => {
+      if (!siteNav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    mobileMenu.addEventListener('change', () => {
+      menuButton.classList.remove('nav-open');
+      siteNav.classList.remove('nav-open');
+      document.getElementById('main-header')?.classList.remove('nav-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    });
+    siteNav.querySelectorAll('.nav-list-expander').forEach(button => {
+      const link = button.nextElementSibling;
+      button.setAttribute('aria-label', (link?.textContent.trim() || '하위 메뉴') + ' 펼치기 또는 접기');
+      button.addEventListener('click', () => {
+        if (!mobileMenu.matches) return;
+        // Keep only one sibling section expanded; retain the theme's own toggle.
+        const item = button.parentElement;
+        [...item.parentElement.children].filter(sibling => sibling !== item).forEach(sibling => {
+          sibling.classList.remove('active');
+          sibling.querySelector(':scope > .nav-list-expander')?.setAttribute('aria-expanded', 'false');
+        });
+      });
+    });
+    siteNav.querySelectorAll('.nav-category').forEach(label => {
+      if (!label.nextElementSibling?.children.length) label.hidden = true;
+    });
+    const labels = new Map([
+      ['1권 — 생활과 업무에서 말하기', '1권 · 생활·업무 영어'],
+      ['글로벌 UI.UX 디자이너 영어 바이블 — 목차', '전체 교재 목차']
+    ]);
+    siteNav.querySelectorAll('a').forEach(link => {
+      const original = link.textContent.trim();
+      if (labels.has(original)) { link.textContent = labels.get(original); link.setAttribute('aria-label', original); }
+    });
+  }
+
   main.querySelectorAll('table').forEach((table) => {
     let wrapper = table.closest('.table-wrapper');
     if (!wrapper) {

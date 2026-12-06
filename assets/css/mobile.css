@@ -97,3 +97,29 @@ a:focus-visible, button:focus-visible, .table-wrapper:focus-visible { outline: 2
   .main-content .mobile-stacked .mobile-cell-label { display: block; margin-bottom: 4px; font-size: 13px; line-height: 1.5; font-weight: 600; color: #625d6d; }
   .main-content .mobile-stacked a { display: inline-block; padding: 6px 0; line-height: 1.7; }
 }
+
+/* Compact mobile navigation; the menu floats below the header. */
+@media (max-width: 799px) {
+  .side-bar { position: relative; z-index: 20; }
+  .site-header { min-height: 56px; padding-top: 6px; padding-bottom: 6px; gap: 8px; }
+  .site-title { min-width: 0; padding: 0; font-size: 15px !important; line-height: 1.4 !important; }
+  #menu-button { flex: 0 0 44px; width: 44px; height: 44px; padding: 10px; border: 1px solid #dedde4; border-radius: 8px; }
+  #menu-button.nav-open { background: #eeebf8; color: #51429b; }
+  #site-nav { position: absolute; top: 100%; left: 12px; width: calc(100% - 24px); max-height: min(70dvh, calc(100dvh - 80px)); padding: 8px; overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid #dedde4; border-radius: 10px; box-shadow: 0 8px 24px #3028491a; }
+  #site-nav #main-header { display: flex; height: 44px; min-height: 44px; padding: 0; margin: 0 4px 8px; border: 1px solid #dedde4; border-radius: 6px; }
+  #site-nav .search { width: 100%; }
+  #site-nav .search-input-wrap { height: 44px; }
+  #site-nav .search-input { height: 44px; background: transparent; }
+  #site-nav .nav-list { margin: 0; padding: 0; }
+  #site-nav .nav-list-item { margin: 0; padding: 0; }
+  #site-nav .nav-list-link { box-sizing: border-box; display: flex; align-items: center; min-height: 44px; padding: 8px 48px 8px 12px; font-size: 15px; line-height: 1.4; text-wrap: wrap; border-radius: 6px; overflow-wrap: anywhere; }
+  #site-nav .nav-list-expander { width: 44px; height: 44px; padding: 12px; z-index: 1; border-radius: 6px; }
+  #site-nav .nav-list-item > .nav-list { margin: 0 8px 4px 16px; padding-left: 8px; border-left: 1px solid #dedde4; }
+  #site-nav .nav-list-item > .nav-list .nav-list-link { font-size: 14px; padding-right: 12px; }
+  #site-nav .nav-list-link.active { background: #eeebf8; color: #51429b; }
+  #site-nav .nav-list-link:active, #site-nav .nav-list-expander:active { background: #eeebf8; }
+}
+
+@media (max-width: 799px) and (hover: none) {
+  .site-title:hover, .site-button:hover, #site-nav .nav-list-link:hover, #site-nav .nav-list-expander:hover { background-image: none; }
+}
