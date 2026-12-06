@@ -14,14 +14,42 @@
       table.before(wrapper);
       wrapper.append(table);
     }
-    wrapper.tabIndex = 0;
-    wrapper.setAttribute('role', 'region');
     const heading = [...main.querySelectorAll('h2, h3')].filter((h) => h.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
-    wrapper.setAttribute('aria-label', (heading ? heading.textContent.trim() + ' — ' : '') + '표, 좌우로 스크롤 가능');
-    const hint = document.createElement('p');
-    hint.className = 'table-scroll-hint';
-    hint.textContent = '표가 잘리면 좌우로 밀어서 확인하세요.';
-    wrapper.before(hint);
+    const headers = [...(table.tHead?.rows[0]?.cells || [])];
+    const simple = headers.length && [...table.rows].every(row =>
+      row.cells.length === headers.length && [...row.cells].every(cell => cell.colSpan === 1 && cell.rowSpan === 1));
+    if (simple) {
+      table.classList.add('mobile-stacked');
+      // Explicit roles preserve table navigation when mobile CSS changes display.
+      table.setAttribute('role', 'table');
+      table.querySelectorAll('thead, tbody, tfoot').forEach(group => group.setAttribute('role', 'rowgroup'));
+      [...table.rows].forEach(row => row.setAttribute('role', 'row'));
+      headers.forEach(cell => { cell.scope = 'col'; cell.setAttribute('role', 'columnheader'); });
+      [...table.tBodies].forEach(body => [...body.rows].forEach(row => [...row.cells].forEach((cell, i) => {
+        cell.setAttribute('role', 'cell');
+        const label = document.createElement('span');
+        label.className = 'mobile-cell-label';
+        label.setAttribute('aria-hidden', 'true');
+        label.textContent = headers[i].textContent.trim() || '항목';
+        cell.prepend(label);
+      })));
+      const media = window.matchMedia('(max-width: 799px)');
+      const syncWrapper = () => {
+        // Cards need no separate scroll region or extra keyboard stop.
+        if (media.matches) {
+          wrapper.removeAttribute('tabindex');
+          wrapper.removeAttribute('role');
+          wrapper.removeAttribute('aria-label');
+        } else {
+          wrapper.tabIndex = 0;
+          wrapper.setAttribute('role', 'region');
+          wrapper.setAttribute('aria-label', (heading ? heading.textContent.trim() + ' — ' : '') + '표');
+        }
+      };
+      media.addEventListener('change', syncWrapper);
+      syncWrapper();
+    }
+
   });
 
   const days = [...main.querySelectorAll('h2')].filter((h) => /^Day\s+\d+/i.test(h.textContent.trim()));

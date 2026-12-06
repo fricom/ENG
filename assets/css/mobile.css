@@ -46,12 +46,12 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
   .main-content blockquote { margin-left: 0; margin-right: 0; padding: 12px 16px; border-left: 3px solid #6554c0; background: #f8f7fb; }
   .main-content blockquote p { margin-top: 4px; margin-bottom: 4px; }
   .main-content hr { margin: 32px 0; }
-  /* Keep tables as tables. Only the table region scrolls sideways. */
+  /* Tables fit the viewport even before JavaScript enhances them. */
   .main-content .table-wrapper { border: 1px solid #dedde4; border-radius: 8px; margin-bottom: 24px; }
-  .main-content table { font-size: 15px; margin-bottom: 0; min-width: 520px; }
+  .main-content table { font-size: 15px; margin-bottom: 0; min-width: 0; width: 100%; table-layout: fixed; }
   .main-content th, .main-content td { padding: 12px; line-height: 1.7; white-space: normal; }
   .main-content th { background: #f4f3f7; }
-  .table-scroll-hint { font-size: 13px; color: #625d6d; margin: 12px 0 6px !important; }
+
   /* Each daily sentence gets its own readable block without hiding explanations. */
   .main-content .sentence-heading { margin: 28px 0 0; padding: 18px 16px 12px; border: 1px solid #dedde4; border-bottom: 0; border-radius: 12px 12px 0 0; background: #f8f7fb; font-size: 20px !important; }
   .main-content .sentence-notes { list-style: none; padding: 0 16px 18px; margin: 0; border: 1px solid #dedde4; border-top: 0; border-radius: 0 0 12px 12px; background: #f8f7fb; }
@@ -83,3 +83,17 @@ a:focus-visible, button:focus-visible, .table-wrapper:focus-visible { outline: 2
 .lesson-dialogue { margin: 20px 0; padding: 4px 18px; background: #f8f7fb; border-radius: 10px; }
 .lesson-translation { color: #625d6d; }
 .main-content .recall-answer { border-color: #c8bfdf; }
+
+/* Each row becomes one labelled reading card on narrow screens. */
+.mobile-cell-label { display: none; }
+@media (max-width: 799px) {
+  .main-content .table-wrapper { border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: transparent; }
+  .main-content table.mobile-stacked { display: block; border: 0; box-shadow: none; background: transparent; }
+  .main-content .mobile-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .main-content .mobile-stacked tbody, .main-content .mobile-stacked tfoot { display: block; width: 100%; }
+  .main-content .mobile-stacked tbody > tr, .main-content .mobile-stacked tfoot > tr { display: block; padding: 4px 16px; margin: 0 0 12px; border: 1px solid #dedde4; border-radius: 10px; background: #fff; }
+  .main-content .mobile-stacked td { font-size: 16px; line-height: 1.75; display: block; width: auto; min-width: 0; padding: 12px 0; border: 0; background: transparent; overflow-wrap: anywhere; }
+  .main-content .mobile-stacked td + td { border-top: 1px solid #eeebf2; }
+  .main-content .mobile-stacked .mobile-cell-label { display: block; margin-bottom: 4px; font-size: 13px; line-height: 1.5; font-weight: 600; color: #625d6d; }
+  .main-content .mobile-stacked a { display: inline-block; padding: 6px 0; line-height: 1.7; }
+}
