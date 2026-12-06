@@ -123,3 +123,12 @@ a:focus-visible, button:focus-visible, .table-wrapper:focus-visible { outline: 2
 @media (max-width: 799px) and (hover: none) {
   .site-title:hover, .site-button:hover, #site-nav .nav-list-link:hover, #site-nav .nav-list-expander:hover { background-image: none; }
 }
+
+.nav-group-toggle { display: none; }
+@media (max-width: 799px) {
+  #site-nav .nav-group > .nav-list-expander, #site-nav .nav-group > .nav-list-link { display: none; }
+  #site-nav .nav-group-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 6px; color: #51429b; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; }
+  #site-nav .nav-group-toggle svg { flex: 0 0 20px; width: 20px; height: 20px; transform: rotate(90deg); }
+  #site-nav .nav-group-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
+  #site-nav .nav-group-toggle:active { background: #eeebf8; }
+}

@@ -65,12 +65,32 @@
         });
       });
     });
+    siteNav.querySelectorAll('.nav-list-expander').forEach((expander, index) => {
+      const link = expander.nextElementSibling;
+      const children = expander.parentElement.querySelector(':scope > ul');
+      if (!link || !children) return;
+      expander.parentElement.classList.add('nav-group');
+      children.id = children.id || `learning-nav-group-${index}`;
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'nav-group-toggle btn-reset';
+      const label = document.createElement('span');
+      label.textContent = link.textContent.trim().replace('1권 — 생활과 업무에서 말하기', '1권 · 생활·업무 영어');
+      toggle.append(label);
+      const icon = expander.querySelector('svg')?.cloneNode(true);
+      if (icon) toggle.append(icon);
+      toggle.setAttribute('aria-controls', children.id);
+      const sync = () => toggle.setAttribute('aria-expanded', expander.getAttribute('aria-expanded') || 'false');
+      new MutationObserver(sync).observe(expander, {attributes: true, attributeFilter: ['aria-expanded']});
+      sync();
+      toggle.addEventListener('click', () => expander.click());
+      children.before(toggle);
+    });
     siteNav.querySelectorAll('.nav-category').forEach(label => {
       if (!label.nextElementSibling?.children.length) label.hidden = true;
     });
     const labels = new Map([
-      ['1권 — 생활과 업무에서 말하기', '1권 · 생활·업무 영어'],
-      ['글로벌 UI.UX 디자이너 영어 바이블 — 목차', '전체 교재 목차']
+      ['1권 — 생활과 업무에서 말하기', '1권 · 생활·업무 영어']
     ]);
     siteNav.querySelectorAll('a').forEach(link => {
       const original = link.textContent.trim();
