@@ -1,0 +1,46 @@
+<div class="learning-home">
+  <header class="learning-hero">
+    <p class="learning-eyebrow">ENGLISH FOR EVERYDAY &amp; DESIGN</p>
+    <h1>이해한 영어를,<br><em>말할 수 있는 영어로.</em></h1>
+    <p class="learning-intro">일상과 디자인 업무에서 필요한 표현을 이해하고,<br class="learning-desktop-break"> 내 상황으로 바꿔 말하는 연습.</p>
+    <a class="learning-start" href="{{ '/practice/' | relative_url }}">맞춤 학습 시작하기 <span aria-hidden="true">↗</span></a>
+    <p class="learning-time">하루 30분 · 이해 10분, 인출과 대화 20분</p>
+  </header>
+
+  <nav class="learning-tools" aria-label="학습 참고 자료">
+    <a href="{{ '/knowledge/' | relative_url }}"><span><strong>핵심 개념 지도</strong><small>막힌 표현의 의미와 구조 찾아보기</small></span><span aria-hidden="true">↗</span></a>
+    <a href="{{ '/learning-design/' | relative_url }}"><span><strong>학습 설계와 검증</strong><small>학습 방법과 기록의 평가 기준</small></span><span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <section class="learning-phrases" aria-labelledby="learning-phrases-title">
+    <div class="learning-section-heading"><p class="learning-eyebrow">START WITH A SENTENCE</p><h2 id="learning-phrases-title">오늘 꺼내 쓸 한 문장</h2><p>지금 내 상황에 맞는 표현부터 골라보세요.</p></div>
+    <div class="learning-phrase-grid">
+      <a class="learning-phrase" href="{{ '/1권/오늘의10문장.html' | relative_url }}#day-01-월요일-아침-동료와-커피-한-잔"><span class="learning-phrase-context">동료와 주말 이야기</span><strong lang="en">How was your weekend?</strong><span>주말 어땠어요?</span><span class="learning-phrase-next">대화에서 보기 <span aria-hidden="true">↗</span></span></a>
+      <a class="learning-phrase" href="{{ '/1권/오늘의10문장.html' | relative_url }}#day-03-디자인-선택의-근거-설명하기"><span class="learning-phrase-context">디자인 리뷰에서 선택</span><strong lang="en">I’d go with this version.</strong><span>저라면 이 안으로 할 것 같아요.</span><span class="learning-phrase-next">대화에서 보기 <span aria-hidden="true">↗</span></span></a>
+      <a class="learning-phrase" href="{{ '/1권/오늘의10문장.html' | relative_url }}#day-05-업무-근황과-일정"><span class="learning-phrase-context">동료에게 진행 상황 공유</span><strong lang="en">I’m still waiting for feedback.</strong><span>아직 피드백을 기다리고 있어요.</span><span class="learning-phrase-next">대화에서 보기 <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+
+  <section class="learning-situations" aria-labelledby="learning-situations-title">
+    <div class="learning-section-heading"><p class="learning-eyebrow">PRACTICE IN CONTEXT</p><h2 id="learning-situations-title">어떤 상황에서 말해볼까요?</h2></div>
+    <div class="learning-filters" hidden>
+      <label class="learning-search-label" for="learning-search">상황과 표현 찾기</label>
+      <input id="learning-search" type="search" placeholder="주말, 디자인 리뷰, 피드백…" autocomplete="off">
+      <div class="learning-filter-buttons" role="group" aria-label="상황 분류"><button type="button" data-category="all" aria-pressed="true">전체</button><button type="button" data-category="daily" aria-pressed="false">일상</button><button type="button" data-category="work" aria-pressed="false">업무</button></div>
+      <p id="learning-results" class="learning-result-count" role="status"></p>
+    </div>
+    <div class="learning-topic-list">
+      {% for topic in site.data.learning_topics %}
+      <a class="learning-topic" data-topic-category="{{ topic.category }}" href="{{ '/1권/오늘의10문장.html' | relative_url }}#{{ topic.anchor }}">
+        <span class="learning-topic-number">{{ topic.number }}</span>
+        <span class="learning-topic-copy"><strong>{{ topic.title }}</strong><span>{{ topic.description }}</span><small lang="en">{{ topic.phrase }}</small></span>
+        <span class="learning-topic-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p id="learning-empty" hidden>일치하는 상황이 없습니다. 다른 단어로 찾거나 ‘전체’를 선택해보세요.</p>
+  </section>
+
+  <section class="learning-reference" aria-labelledby="learning-reference-title"><h2 id="learning-reference-title">필요할 때 찾아보는 자료</h2><nav aria-label="기존 교재 참고 자료"><a href="{{ '/1권/Part1_기초문법.html' | relative_url }}">문법 <span aria-hidden="true">↗</span></a><a href="{{ '/1권/Part2_핵심단어.html' | relative_url }}">업무 어휘 <span aria-hidden="true">↗</span></a><a href="{{ '/1권/Part3_스피킹.html' | relative_url }}">발음과 말하기 <span aria-hidden="true">↗</span></a><a href="{{ '/1권/Part4_업무표현_스몰토크.html' | relative_url }}">업무 표현 <span aria-hidden="true">↗</span></a></nav></section>
+</div>
+<script src="{{ '/assets/js/learning-home.js' | relative_url }}" defer></script>

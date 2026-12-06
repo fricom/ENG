@@ -1,0 +1,30 @@
+- number: '01'
+  title: 아이와 보낸 주말 이야기
+  description: 동료에게 주말에 한 일을 짧게 이야기하기
+  phrase: How was your weekend?
+  category: daily
+  anchor: day-01-월요일-아침-동료와-커피-한-잔
+- number: '02'
+  title: 선호와 이유 말하기
+  description: 점심 장소를 고르고 내 생각 덧붙이기
+  phrase: I'd prefer somewhere quiet so we can talk.
+  category: daily
+  anchor: day-02-점심-대화에서-선호와-의견-말하기
+- number: '03'
+  title: 디자인 선택의 근거 설명하기
+  description: 선택한 안과 사용자에게 생기는 효과 설명하기
+  phrase: It makes the next step clearer.
+  category: work
+  anchor: day-03-디자인-선택의-근거-설명하기
+- number: '04'
+  title: 평소 일과와 가족 시간 말하기
+  description: 업무를 시작하는 방식과 퇴근 후 일상 나누기
+  phrase: I usually start by checking my schedule.
+  category: daily
+  anchor: day-04-평소-일과와-가족-시간-말하기
+- number: '05'
+  title: 업무 근황과 일정 조율
+  description: 작업 현황과 피드백을 확인하고 시간 조율하기
+  phrase: I'm still waiting for feedback.
+  category: work
+  anchor: day-05-업무-근황과-일정
