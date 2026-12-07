@@ -24,7 +24,11 @@
     mobileMenu.addEventListener('change', placeSearch);
     menuButton.setAttribute('aria-controls', 'site-nav');
     siteNav.setAttribute('aria-label', '학습 메뉴');
-    const syncMenuLabel = () => menuButton.setAttribute('aria-label', menuButton.getAttribute('aria-expanded') === 'true' ? '학습 메뉴 닫기' : '학습 메뉴 열기');
+    const syncMenuLabel = () => {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-label', open ? '학습 메뉴 닫기' : '학습 메뉴 열기');
+      if (mobileMenu.matches && !open) document.documentElement.classList.remove('search-active');
+    };
     new MutationObserver(syncMenuLabel).observe(menuButton, {attributes: true, attributeFilter: ['aria-expanded']});
     syncMenuLabel();
     const closeMenu = (returnFocus = false) => {
