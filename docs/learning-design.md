@@ -1,6 +1,6 @@
 ---
 title: 학습 설계와 검증
-nav_exclude: true
+nav_order: 9999
 search_exclude: true
 permalink: /learning-design/
 ---
