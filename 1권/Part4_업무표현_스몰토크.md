@@ -2,6 +2,8 @@
 title: 참고 — 업무 표현
 parent: 1권 — 생활과 업무에서 말하기
 nav_order: 10
+nav_exclude: true
+search_exclude: true
 ---
 
 # Part 4 — 업무 필수 표현 & 스몰토크

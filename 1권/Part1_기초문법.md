@@ -2,6 +2,8 @@
 title: 참고 — 문법
 parent: 1권 — 생활과 업무에서 말하기
 nav_order: 13
+nav_exclude: true
+search_exclude: true
 ---
 
 # Part 1 — 기초 문법: 말이 되는 문장 만들기

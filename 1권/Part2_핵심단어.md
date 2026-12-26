@@ -2,6 +2,8 @@
 title: 참고 — 업무 어휘
 parent: 1권 — 생활과 업무에서 말하기
 nav_order: 12
+nav_exclude: true
+search_exclude: true
 ---
 
 # Part 2 — 핵심 단어: UI/UX 디자이너 필수 어휘

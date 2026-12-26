@@ -1,13 +1,15 @@
 <div class="learning-roadmap">
-  {% for stage in site.data.learning_roadmap %}
-  <section class="roadmap-stage" aria-labelledby="roadmap-stage-{{ stage.number }}">
-    <h3 id="roadmap-stage-{{ stage.number }}"><span class="roadmap-number">{{ stage.number }}</span>{{ stage.title }}</h3>
-    <ul>
-      {% for lesson_id in stage.lessons %}
-      {% assign lesson = site.data.learning_topics | where: 'number', lesson_id | first %}
-      <li>{% if lesson.anchor %}<a href="{{ '/1권/오늘의10문장.html' | relative_url }}#{{ lesson.anchor }}">{{ lesson.title }}</a>{% else %}<span class="roadmap-planned">{{ lesson.title }} <small>작성 예정</small></span>{% endif %}</li>
-      {% endfor %}
-    </ul>
-  </section>
-  {% endfor %}
+{% for stage in site.data.learning_roadmap %}
+<section class="roadmap-stage" aria-labelledby="roadmap-stage-{{ stage.number }}">
+<h2 id="roadmap-stage-{{ stage.number }}"><span class="roadmap-number">{{ stage.number }}</span> {{ stage.title }}</h2>
+<p>의미 구조 · {{ stage.concepts }}</p>
+<ul>
+{% for lesson_id in stage.lessons %}
+{% assign lesson = site.data.learning_topics | where: 'number', lesson_id | first %}
+<li>{% if lesson.url %}<a href="{{ lesson.url | relative_url }}">{{ lesson.number }}. {{ lesson.title }}</a>{% else %}<span class="roadmap-planned">{{ lesson.number }}. {{ lesson.title }} <small>집필 예정</small></span>{% endif %}<p>{{ lesson.expression }}</p></li>
+{% endfor %}
+</ul>
+<p>시험 연결 · {{ stage.transfer }}</p>
+</section>
+{% endfor %}
 </div>

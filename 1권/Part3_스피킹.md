@@ -2,6 +2,8 @@
 title: 참고 — 발음과 말하기
 parent: 1권 — 생활과 업무에서 말하기
 nav_order: 11
+nav_exclude: true
+search_exclude: true
 ---
 
 # Part 3 — 스피킹: 발음·억양·발표

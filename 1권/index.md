@@ -3,6 +3,8 @@ title: 1권 — 생활과 업무에서 말하기
 nav_order: 3
 has_children: true
 has_toc: false
+nav_exclude: true
+search_exclude: true
 ---
 
 # 1권 — 생활과 업무에서 말하기
