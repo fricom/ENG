@@ -133,3 +133,28 @@ a:focus-visible, button:focus-visible, .table-wrapper:focus-visible { outline: 2
   #site-nav .nav-group-toggle[aria-expanded="true"] svg { transform: rotate(-90deg); }
   #site-nav .nav-group-toggle:active { background: #eeebf8; }
 }
+
+/* Keep document lists aligned with prose instead of narrowing each level. */
+.main-content ul, .main-content ol {
+  padding-inline-start: 0;
+  margin-inline-start: 0;
+  list-style-position: inside;
+}
+.main-content ul { list-style-type: disc; }
+.main-content ol { list-style-type: decimal; }
+.main-content li { padding-inline-start: 0; }
+.main-content ul > li::before, .main-content ol > li::before { display: none; }
+.main-content li > ul, .main-content li > ol { margin-inline-start: 0; }
+@media (max-width: 799px) {
+  .main-content-wrap {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .main-content blockquote { padding-inline: 8px; }
+  #site-nav .nav-list-item > .nav-list {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
