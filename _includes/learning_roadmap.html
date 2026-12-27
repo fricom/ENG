@@ -2,7 +2,6 @@
 {% for stage in site.data.learning_roadmap %}
 <section class="roadmap-stage" aria-labelledby="roadmap-stage-{{ stage.number }}">
 <h2 id="roadmap-stage-{{ stage.number }}">{{ stage.title }}</h2>
-<p>의미 구조 · {{ stage.concepts }}</p>
 <ul>
 {% for lesson_id in stage.lessons %}
 {% assign lesson = site.data.learning_topics | where: 'number', lesson_id | first %}
