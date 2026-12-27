@@ -12,7 +12,7 @@
 .learning-roadmap { margin: 12px 0 28px; }
 .main-content .roadmap-stage { margin: 24px 0; padding: 0; }
 .main-content .roadmap-stage h3 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 6px; font-size: 17px !important; line-height: 1.6; }
-.roadmap-number { flex: 0 0 24px; color: #51429b; font-size: 14px; font-weight: 600; }
+.roadmap-number { display: none; }
 .main-content .roadmap-stage ul { list-style: none; padding: 0; margin: 0; }
 .main-content .roadmap-stage li { padding: 0; margin: 0; line-height: 1.6; }
 .main-content .roadmap-stage li::before { display: none; }
