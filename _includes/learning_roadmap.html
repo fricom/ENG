@@ -5,7 +5,7 @@
 <ul>
 {% for lesson_id in stage.lessons %}
 {% assign lesson = site.data.learning_topics | where: 'number', lesson_id | first %}
-<li>{% if lesson.url %}<a href="{{ lesson.url | relative_url }}">{{ lesson.number }}. {{ lesson.title }}</a>{% else %}<span class="roadmap-planned">{{ lesson.number }}. {{ lesson.title }} <small>집필 예정</small></span>{% endif %}<p>{{ lesson.expression }}</p></li>
+<li>{% if lesson.url %}<a href="{{ lesson.url | relative_url }}"><strong>{{ lesson.number }}. {{ lesson.title }}</strong></a>{% else %}<span class="roadmap-planned"><strong>{{ lesson.number }}. {{ lesson.title }}</strong> <small>집필 예정</small></span>{% endif %}<p>{{ lesson.expression }}</p></li>
 {% endfor %}
 </ul>
 <p>시험 연결 · {{ stage.transfer }}</p>

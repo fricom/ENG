@@ -32,4 +32,6 @@
 
 /* Numbered chapter titles carry the emphasis; example lines stay regular. */
 .main-content .roadmap-stage li > a,
-.main-content .roadmap-stage li > .roadmap-planned { font-weight: 600; }
+.main-content .roadmap-stage li > .roadmap-planned { font-weight: 700; }
+
+.main-content .roadmap-stage li strong { font-weight: 700; }
