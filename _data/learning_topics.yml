@@ -5,6 +5,7 @@
 - number: '02'
   title: "오늘 상태를 말하고 상대에게 묻기"
   expression: "I’m tired. / Are you busy?"
+  url: /chapters/02/
 - number: '03'
   title: "평소 하는 일과 좋아하는 것 말하기"
   expression: "I work on apps. / I like coffee."
