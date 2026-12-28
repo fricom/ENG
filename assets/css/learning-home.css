@@ -29,3 +29,7 @@
 .main-content .roadmap-stage h2 { margin: 32px 0 8px; line-height: 1.6; }
 .main-content .roadmap-stage > p { margin: 6px 0 12px; font-size: 14px; color: #625d6d; }
 .main-content .roadmap-stage li p { margin: 0 0 12px; font-size: 14px; color: #625d6d; overflow-wrap: anywhere; }
+
+/* Numbered chapter titles carry the emphasis; example lines stay regular. */
+.main-content .roadmap-stage li > a,
+.main-content .roadmap-stage li > .roadmap-planned { font-weight: 600; }
