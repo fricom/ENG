@@ -158,3 +158,27 @@ a:focus-visible, button:focus-visible, .table-wrapper:focus-visible { outline: 2
     border-left: 0;
   }
 }
+
+/* Chapter navigation keeps a stable left/right position on narrow screens. */
+.chapter-navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid #dedde4;
+}
+.chapter-navigation > a, .chapter-navigation > span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.chapter-navigation > a { text-decoration: none; }
+.chapter-navigation > a > span { text-decoration: underline; text-underline-offset: 3px; }
+.chapter-navigation-next { text-align: right; }
+.chapter-navigation small { font-size: 13px; line-height: 1.6; }
+.chapter-navigation [aria-disabled="true"] { color: #76717f; }

@@ -1,0 +1,27 @@
+{% assign previous_chapter = false %}
+{% assign next_chapter = false %}
+{% for chapter in site.data.learning_topics %}
+  {% if chapter.number == page.chapter_number %}
+    {% if forloop.first == false %}
+      {% assign previous_index = forloop.index0 | minus: 1 %}
+      {% assign previous_chapter = site.data.learning_topics[previous_index] %}
+    {% endif %}
+    {% unless forloop.last %}
+      {% assign next_index = forloop.index0 | plus: 1 %}
+      {% assign next_chapter = site.data.learning_topics[next_index] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<nav class="chapter-navigation" aria-label="챕터 이동">
+  {% if previous_chapter.url %}
+  <a class="chapter-navigation-previous" href="{{ previous_chapter.url | relative_url }}"><span>← 이전 챕터</span><small>{{ previous_chapter.number }}. {{ previous_chapter.title }}</small></a>
+  {% else %}
+  <span class="chapter-navigation-previous" aria-disabled="true"><span>← 이전 챕터</span><small>{% if previous_chapter %}집필 예정{% else %}첫 챕터입니다{% endif %}</small></span>
+  {% endif %}
+  {% if next_chapter.url %}
+  <a class="chapter-navigation-next" href="{{ next_chapter.url | relative_url }}"><span>다음 챕터 →</span><small>{{ next_chapter.number }}. {{ next_chapter.title }}</small></a>
+  {% else %}
+  <span class="chapter-navigation-next" aria-disabled="true"><span>다음 챕터 →</span><small>{% if next_chapter %}{{ next_chapter.number }}. {{ next_chapter.title }} · 집필 예정{% else %}마지막 챕터입니다{% endif %}</small></span>
+  {% endif %}
+</nav>
